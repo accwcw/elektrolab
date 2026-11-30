@@ -1,0 +1,26 @@
+name: Public release audit
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  audit:
+    name: public-release-audit
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Check out the exact source
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262
+        with:
+          persist-credentials: false
+      - name: Audit publication contents and browser policy
+        run: python3 checks/publication_audit.py
+      - name: Check JavaScript syntax
+        run: npm run check
+      - name: Test electrical simulation behavior
+        run: npm test

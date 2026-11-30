@@ -1,0 +1,10 @@
+{
+  "name": "elektrolab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "check": "node --check main.js && node --check scene.js && node --check simulation.js && node --check lessons.js",
+    "test": "node --test tests/simulation.test.js"
+  }
+}

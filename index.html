@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="cs">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#142522">
+  <meta name="description" content="Elektrolab — interaktivní česká učebna elektřiny. 37 lekcí, prostorové modely a pokusy, které dávají smysl.">
+  <link rel="canonical" href="https://accwcw.github.io/elektrolab/">
+  <meta name="robots" content="index, follow">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self'; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="cs_CZ">
+  <meta property="og:site_name" content="Elektrolab">
+  <meta property="og:title" content="Elektrolab — elektřina v souvislostech">
+  <meta property="og:description" content="37 interaktivních lekcí v češtině. Prozkoumejte 3D obvody, vyzkoušejte poruchy a pochopte, co je za vypínačem. Zdarma a bez registrace.">
+  <meta property="og:url" content="https://accwcw.github.io/elektrolab/">
+  <meta property="og:image" content="https://accwcw.github.io/elektrolab/social-card.png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Elektrolab. Elektřina, které porozumíte. 37 českých interaktivních lekcí a 3D obvodů.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Elektrolab — elektřina v souvislostech">
+  <meta name="twitter:description" content="37 interaktivních lekcí v češtině. 3D obvody, pokusy a ochrany. Zdarma a bez registrace.">
+  <meta name="twitter:image" content="https://accwcw.github.io/elektrolab/social-card.png">
+  <meta name="twitter:image:alt" content="Elektrolab — elektřina, které porozumíte. Česká interaktivní učebna.">
+  <title>Elektrolab — elektřina v souvislostech</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar" id="sidebar">
+    <a class="brand" href="#board-tour" aria-label="Elektrolab, úvodní lekce"><span class="brand-symbol">ϟ</span><span>elektrolab<small>ELEKTŘINA V SOUVISLOSTECH</small></span></a>
+    <div class="course-label">INTERAKTIVNÍ UČEBNA <span>CZ</span></div>
+    <label class="search"><span aria-hidden="true">⌕</span><input id="search" type="search" placeholder="Najít lekci…" aria-label="Hledat lekci"><kbd>/</kbd></label>
+    <nav id="lesson-nav" aria-label="Lekce"></nav>
+    <footer class="sidebar-footer"><div><span>Váš postup</span><b id="total-progress">0 / 37</b></div><progress id="course-progress" max="37" value="0"></progress><button id="about-open">O učebně a zdrojích <span>ⓘ</span></button></footer>
+  </aside>
+  <div class="shell">
+    <header class="topbar"><button id="menu-toggle" class="icon-button mobile-only" aria-label="Otevřít lekce">☰</button><div class="breadcrumb"><span>Učebna</span><i>/</i><span id="chapter-name"></span></div><div class="top-meta"><span class="local-badge">České prostředí</span><button id="settings-open" class="icon-button" aria-label="Nastavení zobrazení">⚙</button></div></header>
+    <main>
+      <section class="lesson-heading"><div><div class="eyebrow" id="lesson-eyebrow"></div><h1 id="lesson-title"></h1><p id="lesson-intro"></p></div><div class="lesson-length"><span>◷</span><b id="lesson-duration"></b><small>vlastním tempem</small></div></section>
+      <div class="workspace">
+        <section class="lab" aria-label="Interaktivní laboratoř">
+          <div class="lab-toolbar"><div class="segmented" aria-label="Zobrazení modelu"><button id="mode-3d" class="selected" aria-pressed="true">Prostorový model</button><button id="mode-schema" aria-pressed="false">Schéma</button></div><div class="lab-tools"><button id="reset-view" class="icon-button" title="Vrátit kameru" aria-label="Vrátit kameru">⟲</button><button id="fullscreen" class="icon-button" title="Celá obrazovka" aria-label="Celá obrazovka">⛶</button></div></div>
+          <div class="stage" id="stage"><canvas id="canvas" aria-label="3D model obvodu. Tažením otáčíte, kolečkem přibližujete. Součástku vyberete kliknutím."></canvas><div id="schema" hidden></div><div class="stage-caption"><span class="stage-dot"></span><span id="stage-label">Živý model</span></div><div id="scene-labels"></div><div class="view-hint">Tažením otáčejte <span>·</span> Kolečkem přibližujte</div><div id="webgl-error" hidden>Prostorový model vyžaduje WebGL. Výuku můžete otevřít v záložce Schéma.</div></div>
+          <div class="measurements" aria-label="Měřené hodnoty"><div><span id="metric-label-0">Napětí</span><b id="metric-0"></b></div><div><span id="metric-label-1">Proud</span><b id="metric-1"></b></div><div><span id="metric-label-2">Příkon</span><b id="metric-2"></b></div><div class="state-cell"><span>Stav obvodu</span><b id="circuit-status"></b></div></div>
+          <div class="experiment"><div class="experiment-head"><div><span class="eyebrow">VYZKOUŠEJTE SI</span><h2 id="experiment-title"></h2></div><button id="reset-experiment" class="text-button">Obnovit pokus</button></div><div id="controls"></div><div id="feedback" role="status" aria-live="polite"></div></div>
+        </section>
+        <aside class="knowledge"><div class="panel-tabs" role="tablist"><button role="tab" aria-selected="true" data-tab="principle" class="active">Princip</button><button role="tab" aria-selected="false" data-tab="parts">Součásti</button><button role="tab" aria-selected="false" data-tab="math">Výpočty</button></div><div id="knowledge-content" role="tabpanel"></div><div class="remember"><span>✧</span><div><b>Co si odnést</b><p id="takeaway"></p></div></div><div class="quiz"><span class="eyebrow">OVĚŘTE SI POROZUMĚNÍ</span><h3 id="quiz-question"></h3><div id="quiz-answers"></div><p id="quiz-feedback" role="status" aria-live="polite"></p></div></aside>
+      </div>
+      <footer class="lesson-footer"><button id="previous" class="secondary">Předchozí lekce</button><span id="lesson-position"></span><button id="next" class="primary">Další lekce</button></footer>
+    </main>
+    <footer class="page-footer"><span>Elektrolab <i>·</i> Poznejte, co je za vypínačem.</span><span>37 lekcí <i>·</i> 7 kapitol</span></footer>
+  </div>
+  <dialog id="about-dialog"><button class="dialog-close" aria-label="Zavřít">×</button><span class="eyebrow">O PROJEKTU</span><h2>Elektřina, která dává smysl.</h2><p>Elektrolab je česká interaktivní učebna inspirovaná projektem <a href="https://how-its-wired.vercel.app/" target="_blank" rel="noopener">How It’s Wired</a> od Diluma Sanjayi. Kód, texty a prostorové modely této aplikace vznikly samostatně.</p><h3>České prostředí</h3><p>Modely používají síť 230/400 V, 50 Hz, zásuvku typu E a značení L, N a PE. Rozlišují ochranu před nadproudem a ochranu proudovým chráničem, nové rozvody TN-S a princip rozdělení PEN v TN-C-S.</p><h3>Normové souvislosti</h3><ul><li><a href="https://csnonline.agentura-cas.cz/Detailnormy.aspx?k=503882" target="_blank" rel="noopener">ČSN 33 2000-4-41 ed. 3</a> — ochrana před úrazem elektrickým proudem.</li><li>ČSN 33 2000-5-51 — výběr a stavba elektrických zařízení, značení.</li><li>ČSN 33 2000-5-52 — elektrická vedení.</li><li>ČSN 33 2130 — vnitřní elektrické rozvody.</li><li>ČSN EN 60898-1 a ČSN EN 61008-1 — jističe a proudové chrániče.</li></ul><p class="about-note">Výukové modely záměrně zjednodušují skutečná zařízení a časové průběhy. Nejsou návrhem elektroinstalace ani montážním návodem. Úplné požadavky stanovují platná znění norem včetně změn a podmínky konkrétní instalace.</p><p class="about-note">3D technologie: Three.js (MIT). Bez analytiky a externích požadavků. Postup se ukládá pouze v tomto prohlížeči.</p></dialog>
+  <dialog id="settings-dialog"><button class="dialog-close" aria-label="Zavřít">×</button><span class="eyebrow">ZOBRAZENÍ</span><h2>Vaše pracovní plocha</h2><label class="setting"><span>Popisky součástí</span><input type="checkbox" id="show-labels" checked></label><label class="setting"><span>Animace toku proudu</span><input type="checkbox" id="show-flow" checked></label><p class="about-note">Pohyblivé body znázorňují cestu proudu. Ve střídavé síti se směr periodicky mění.</p><button id="clear-progress" class="secondary">Vymazat uložený postup</button><p id="settings-feedback" role="status"></p></dialog>
+  <script type="module" src="main.js"></script>
+</body>
+</html>
