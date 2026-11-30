@@ -8,7 +8,7 @@ from urllib.parse import urlsplit
 
 ROOT = Path(__file__).resolve().parents[1]
 ALLOWED = {
-    '.gitignore', '.nojekyll', 'README.md', 'SECURITY.md', 'package.json',
+    '.gitattributes', '.gitignore', '.nojekyll', 'README.md', 'SECURITY.md', 'package.json',
     'index.html', 'favicon.svg', 'style.css', 'fonts.css', 'lessons.js',
     'main.js', 'simulation.js', 'scene.js', 'social-card.png', 'integrity.json',
     'vendor/three.module.js', 'vendor/OrbitControls.js',
